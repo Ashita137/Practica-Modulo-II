@@ -1,22 +1,19 @@
------- Practica 2 ------
 date
-crontab -l
-crontab -e
+systemctl enable --now crond atd
+
+sudo crontab -e
 #n h dm m ds
 #actualizara el sistema todos a las 11pm
 0 23 * * * dnf update -y
 #reinicie el sistema domingo 3am
 0 3 * * 7 reboot
-:wq
+
 crontab -l
-ls /tmp
-at now +1 minute
-rm -rf /tmp/*
-ls /tmp
-atq
-ls /tmp
-atq
-rm -rf /tmp/*
+
+--Opcion 1
+echo "/usr/bin/rm -rf /tmp/*" | sudo at now + 1 minute
+sudo atq
+
 sudo at now +1 minute
 rm -rf /tmp/*
 atq
